@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "src/server.ts", "use": "@vercel/node" },
+    { "src": "web/vite.config.ts", "use": "@vercel/static-build", "config": { "distDir": "dist/web" } }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "src/server.ts" }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}
